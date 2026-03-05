@@ -7,11 +7,18 @@ from .models import MobilePhone,Laptop
 #         fields = ['id','name','description','price','stock','rating']
         
 class GetMobilePhoneSerializer(serializers.ModelSerializer):
+    
+    is_available = serializers.SerializerMethodField()
+    name = serializers.SerializerMethodField()
     class Meta:
         model = MobilePhone
-        fields = ['id','name','price','image_url','rating','description']
-        # fields = ['id','name']
+        fields = ['id','name','price','image_url','rating','description','is_available']
+        
+    def get_is_available(self, obj):
+        return True
 
+    def get_name(self, obj):
+        return obj.name + " CP-9"
 class GetLaptopSerializer(serializers.ModelSerializer):
     class Meta:
         model = Laptop

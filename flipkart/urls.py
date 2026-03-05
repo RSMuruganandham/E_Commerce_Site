@@ -10,6 +10,6 @@ urlpatterns = [
     path('getLaptopList',views.GetLaptopList.as_view(),name='getLaptopList'),
     path('createMobilePhoneList',views.CreateMobilePhoneList.as_view(),name='createMobilePhoneList'),
     path('createLaptopList',views.CreateLaptopList.as_view(),name='createLaptopList'),
-    
+    path('getMobilePhone',views.GetMobilePhone.as_view(),name='getMobilePhone'),
 ]
 
